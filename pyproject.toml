@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "cairn"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["anthropic","pydantic>=2","fastapi","uvicorn","rank-bm25","sentence-transformers","pymupdf"]
+[project.optional-dependencies]
+dev = ["pytest"]
+[tool.setuptools]
+packages = ["cairn"]
+[tool.pytest.ini_options]
+pythonpath = ["."]

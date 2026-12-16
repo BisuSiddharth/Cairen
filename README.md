@@ -228,43 +228,20 @@ For each input, the classifier returns structured JSON:
 ## Project structure
 
 ```
-cairn/
+cairn/                  # repository root
 ├── README.md
 ├── pyproject.toml
 ├── .env.example
+├── .gitignore
 ├── cairn/
-│   ├── api/
-│   │   ├── main.py              # FastAPI app
-│   │   └── routes/              # docs.py, gap.py, triage.py
-│   ├── core/
-│   │   ├── llm.py               # LLM client, retries, JSON validation
-│   │   ├── embeddings.py
-│   │   ├── parsers.py           # PDF / MD / DOCX → clean text
-│   │   └── schemas.py           # Pydantic models
-│   ├── docs_assistant/
-│   │   ├── chunking.py
-│   │   ├── indexer.py
-│   │   ├── retriever.py         # hybrid + RRF + rerank
-│   │   ├── confidence.py        # the gate
-│   │   ├── generator.py
-│   │   └── citations.py         # verifier
-│   ├── gap_analyzer/
-│   │   ├── extract.py
-│   │   ├── taxonomy.json
-│   │   ├── matcher.py
-│   │   ├── scoring.py
-│   │   └── rewrite.py
-│   └── triage/
-│       ├── classifier.py
-│       ├── rules.py
-│       └── queue.py
-├── ui/
-│   └── app.py                   # Streamlit front end
-├── eval/
-│   ├── datasets/                # qa_pairs.jsonl, gap_cases.jsonl, tickets.csv
-│   ├── run_eval.py
-│   └── reports/
+│   ├── __init__.py
+│   ├── api.py          # FastAPI app and routes
+│   ├── core.py         # LLM client, embeddings, reranker
+│   ├── docs.py         # chunking, indexing, retrieval, gate, citations
+│   ├── gap.py          # extraction, matching, scoring, rewrites
+│   └── triage.py       # classifier and escalation rules
 └── tests/
+    └── test_core.py
 ```
 
 ---
